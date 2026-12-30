@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marktanalyse</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Marktanalyse</h1>
+      <p class="sub">Signal für die nächsten ~30 Sekunden</p>
+    </header>
+
+    <section class="panel">
+      <label for="market">Markt</label>
+      <select id="market"></select>
+
+      <label>Zeitrahmen</label>
+      <div class="tf" id="tf">
+        <button type="button" data-tf="1m">1m</button>
+        <button type="button" data-tf="5m" class="active">5m</button>
+        <button type="button" data-tf="10m">10m</button>
+        <button type="button" data-tf="15m">15m</button>
+      </div>
+
+      <button type="button" id="analyze" class="primary">Analysieren</button>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <div id="dir" class="direction">–</div>
+      <div class="meta">
+        <span id="pair">–</span>
+        <span id="price">–</span>
+      </div>
+      <div class="conf">
+        <div class="conf-head">
+          <span>Konfidenz</span>
+          <span id="conf-text">0 %</span>
+        </div>
+        <div class="bar"><div id="conf-bar" class="bar-fill"></div></div>
+      </div>
+      <div class="horizon">Horizont: <strong id="horizon">30 s</strong> · Stand: <span id="time">–</span></div>
+      <ul id="reasons" class="reasons"></ul>
+      <details>
+        <summary>Indikatoren</summary>
+        <table id="ind" class="ind"></table>
+      </details>
+    </section>
+
+    <p id="error" class="error hidden"></p>
+    <p class="note">Momentum-Heuristik, keine Garantie. Ausführung erfolgt manuell in deiner Trading-App.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
